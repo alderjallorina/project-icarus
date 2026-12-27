@@ -1,0 +1,549 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   DAY & NIGHT DESIGN TOKENS — Bold, Cinematic, Atmospheric, Mythological Minimalism
+   ========================================================================== */
+:root,
+[data-theme="night"] {
+  color-scheme: dark;
+
+  --bg-canvas: #09090b;
+  --bg-surface: #111114;
+  --bg-elevated: #18181d;
+  --bg-inset: #0c0c0f;
+  --bg-header: rgba(9, 9, 11, 0.95);
+
+  --ink-primary: #f5f5f5;
+  --ink-secondary: #b9bcc4;
+  --ink-muted: #8c909b;
+  --ink-faint: #676c77;
+  --ink-inverse: #09090b;
+
+  --border-subtle: rgba(245, 245, 245, 0.08);
+  --border-default: rgba(245, 245, 245, 0.14);
+  --border-strong: rgba(245, 245, 245, 0.26);
+
+  /* Silver Wing Treatment in Night */
+  --wing-primary: #e0e5ec;
+  --wing-secondary: #98a2b2;
+  --wing-spine: #f5f5f5;
+  --wing-glow: rgba(216, 224, 236, 0.18);
+
+  --accent-solar: #e5a93c;
+  --accent-solar-strong: #f0be5e;
+  --accent-solar-soft: rgba(229, 169, 60, 0.15);
+
+  /* Stage Identities (Used in Archive & World UI) */
+  --stage-fall-bg: #101113;
+  --stage-fall-accent: #9da4b0;
+  --stage-fall-border: rgba(157, 164, 176, 0.24);
+  --stage-fall-glow: rgba(157, 164, 176, 0.12);
+
+  --stage-forge-bg: #15110d;
+  --stage-forge-accent: #e5a93c;
+  --stage-forge-border: rgba(229, 169, 60, 0.3);
+  --stage-forge-glow: rgba(229, 169, 60, 0.18);
+
+  --stage-ascension-bg: #141310;
+  --stage-ascension-accent: #f1d48f;
+  --stage-ascension-border: rgba(241, 212, 143, 0.3);
+  --stage-ascension-glow: rgba(241, 212, 143, 0.2);
+
+  /* Technical Archive Grid (used selectively in Archive & Lab only) */
+  --grid-line: rgba(245, 245, 245, 0.032);
+  --dot-color: rgba(245, 245, 245, 0.08);
+  --spotlight-color: rgba(229, 169, 60, 0.11);
+}
+
+[data-theme="day"] {
+  color-scheme: light;
+
+  --bg-canvas: #f5f1e8;
+  --bg-surface: #ece6d9;
+  --bg-elevated: #e3dbca;
+  --bg-inset: #f8f5ee;
+  --bg-header: rgba(245, 241, 232, 0.96);
+
+  --ink-primary: #141210;
+  --ink-secondary: #3f3b34;
+  --ink-muted: #5d574c;
+  --ink-faint: #787064;
+  --ink-inverse: #f5f1e8;
+
+  --border-subtle: rgba(20, 18, 16, 0.09);
+  --border-default: rgba(20, 18, 16, 0.16);
+  --border-strong: rgba(20, 18, 16, 0.3);
+
+  /* Golden Wing Treatment in Sunlight */
+  --wing-primary: #c48417;
+  --wing-secondary: #875a12;
+  --wing-spine: #141210;
+  --wing-glow: rgba(201, 139, 28, 0.24);
+
+  --accent-solar: #b87a10;
+  --accent-solar-strong: #966109;
+  --accent-solar-soft: rgba(184, 122, 16, 0.14);
+
+  /* Stage Identities (Day calibrated) */
+  --stage-fall-bg: #e7e4dd;
+  --stage-fall-accent: #4c5057;
+  --stage-fall-border: rgba(76, 80, 87, 0.28);
+  --stage-fall-glow: rgba(76, 80, 87, 0.1);
+
+  --stage-forge-bg: #eee4d3;
+  --stage-forge-accent: #a6680a;
+  --stage-forge-border: rgba(166, 104, 10, 0.3);
+  --stage-forge-glow: rgba(184, 122, 16, 0.16);
+
+  --stage-ascension-bg: #faf6eb;
+  --stage-ascension-accent: #9c6a0e;
+  --stage-ascension-border: rgba(156, 106, 14, 0.3);
+  --stage-ascension-glow: rgba(229, 169, 60, 0.22);
+
+  --grid-line: rgba(20, 18, 16, 0.045);
+  --dot-color: rgba(20, 18, 16, 0.095);
+  --spotlight-color: rgba(184, 122, 16, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    transition:
+      background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s ease;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-solar-soft);
+    color: var(--ink-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  /* Prevent lingering focus outlines after pointer clicks while preserving clean single-ring keyboard focus */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-solar);
+    outline-offset: -1px;
+  }
+}
+
+/* Technical archive textures — reserved for Projects Archive, Lab, and schematics */
+.bg-swiss-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-micro-dots {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Seamless multi-axis edge + bottom fade mask for Hero Icarus sculpture (preserves upper corner wingtips) */
+.hero-sculpture-mask {
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 6%,
+      #000 68%,
+      rgba(0, 0, 0, 0.55) 85%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 6%,
+      #000 68%,
+      rgba(0, 0, 0, 0.55) 85%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+/* Reactive project card directional lighting */
+.reactive-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.35s ease;
+}
+
+.reactive-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--card-spotlight, var(--spotlight-color)),
+    transparent 65%
+  );
+}
+
+.reactive-card:hover::after,
+.reactive-card:focus-within::after {
+  opacity: 1;
+}
+
+/* Interactive Wing Logo unfolding */
+.wing-logo .wing-left-outer,
+.wing-logo .wing-right-outer,
+.wing-logo .wing-left-mid,
+.wing-logo .wing-right-mid,
+.wing-logo .wing-left-inner,
+.wing-logo .wing-right-inner,
+.wing-logo .wing-sun {
+  transform-box: fill-box;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wing-logo .wing-left-outer,
+.wing-logo .wing-left-mid,
+.wing-logo .wing-left-inner {
+  transform-origin: 100% 100%;
+}
+
+.wing-logo .wing-right-outer,
+.wing-logo .wing-right-mid,
+.wing-logo .wing-right-inner {
+  transform-origin: 0% 100%;
+}
+
+.wing-logo:hover .wing-left-outer,
+.wing-logo:focus-visible .wing-left-outer {
+  transform: rotate(-8deg) translate(-1px, -1px);
+}
+
+.wing-logo:hover .wing-right-outer,
+.wing-logo:focus-visible .wing-right-outer {
+  transform: rotate(8deg) translate(1px, -1px);
+}
+
+.wing-logo:hover .wing-left-mid,
+.wing-logo:focus-visible .wing-left-mid {
+  transform: rotate(-5deg);
+}
+
+.wing-logo:hover .wing-right-mid,
+.wing-logo:focus-visible .wing-right-mid {
+  transform: rotate(5deg);
+}
+
+.wing-logo:hover .wing-sun,
+.wing-logo:focus-visible .wing-sun {
+  transform: translateY(-1.5px) scale(1.08);
+}
+
+/* ==========================================================================
+   ENVIRONMENTAL MOTION — Suspended when document hidden or offscreen
+   ========================================================================== */
+.env-paused,
+.env-paused * {
+  animation-play-state: paused !important;
+}
+
+@keyframes ash-fall {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(24px, 110px, 0) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ember-float {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-18px, -120px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes furnace-flicker {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+  65% {
+    opacity: 0.46;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes feather-ascend {
+  0% {
+    transform: translate3d(0, 24px, 0) rotate(-10deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(26px, -110px, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cloud-drift {
+  0%,
+  100% {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.5%, 0, 0);
+  }
+}
+
+@keyframes world-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+.animate-ash {
+  animation: ash-fall 7.5s linear infinite;
+}
+
+.animate-ember {
+  animation: ember-float 5.2s ease-out infinite;
+}
+
+.animate-furnace {
+  animation: furnace-flicker 4.2s ease-in-out infinite;
+}
+
+.animate-feather {
+  animation: feather-ascend 8.5s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 22s ease-in-out infinite;
+}
+
+.animate-world-enter {
+  animation: world-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-star {
+  animation: star-twinkle 5.2s ease-in-out infinite;
+}
+
+.animate-status-pulse {
+  animation: status-pulse 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ==========================================================================
+   ANIMATED ICARUS FEATHER CURSOR — Scoped Fine-Pointer Enhancement
+   ========================================================================== */
+@media (hover: none), (pointer: coarse) {
+  .icarus-feather-cursor {
+    display: none !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.icarus-cursor-active,
+  html.icarus-cursor-active * {
+    cursor: none !important;
+  }
+
+  /* Explicit native cursor safeguards for text entry, disabled, and specialized controls */
+  html.icarus-cursor-active input:not([type="button"]):not([type="submit"]):not([type="reset"]),
+  html.icarus-cursor-active textarea,
+  html.icarus-cursor-active select,
+  html.icarus-cursor-active [contenteditable="true"],
+  html.icarus-cursor-active [contenteditable=""],
+  html.icarus-cursor-active [draggable="true"],
+  html.icarus-cursor-active [data-native-cursor] {
+    cursor: auto !important;
+  }
+
+  html.icarus-cursor-active input[type="text"],
+  html.icarus-cursor-active input[type="search"],
+  html.icarus-cursor-active input[type="email"],
+  html.icarus-cursor-active input[type="url"],
+  html.icarus-cursor-active input[type="password"],
+  html.icarus-cursor-active textarea,
+  html.icarus-cursor-active [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  html.icarus-cursor-active :disabled,
+  html.icarus-cursor-active [aria-disabled="true"] {
+    cursor: not-allowed !important;
+  }
+}
+
+.icarus-feather-cursor__state {
+  transition:
+    transform 135ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 160ms ease;
+}
+
+.icarus-feather-cursor__state[data-cursor-theme="night"] {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.58));
+}
+
+.icarus-feather-cursor__state[data-cursor-theme="day"] {
+  filter: drop-shadow(0 1px 2px rgba(20, 16, 8, 0.28));
+}
+
+.icarus-feather-cursor__state[data-state="interactive"] {
+  transform: scale(1.13);
+}
+
+.icarus-feather-cursor__state[data-cursor-theme="night"][data-state="interactive"] {
+  filter:
+    drop-shadow(0 0 6px rgba(226, 233, 245, 0.48))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.62));
+}
+
+.icarus-feather-cursor__state[data-cursor-theme="day"][data-state="interactive"] {
+  filter:
+    drop-shadow(0 0 6px rgba(229, 169, 60, 0.52))
+    drop-shadow(0 1px 2px rgba(20, 16, 8, 0.32));
+}
+
+.icarus-feather-cursor__state[data-state="pressed"] {
+  transform: scale(0.88);
+  transition-duration: 75ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+
+  .icarus-feather-cursor__state {
+    transform: scale(1) !important;
+    transition: none !important;
+  }
+
+  .animate-ash,
+  .animate-ember,
+  .animate-furnace,
+  .animate-feather,
+  .animate-cloud-drift,
+  .animate-world-enter,
+  .animate-star,
+  .animate-status-pulse {
+    animation: none !important;
+  }
+
+  .reactive-card,
+  .wing-logo * {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alderjallorina.github.io/project-icarus/sitemap.xml

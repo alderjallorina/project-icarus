@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PROJECT ICARUS — Independent Digital Studio &amp; Experimental Lab</title>
+    <meta
+      name="description"
+      content="PROJECT ICARUS is an independent digital studio and experimental lab exploring technology, intelligent systems, interactive experiences, and digital ventures."
+    />
+    <meta name="theme-color" content="#09090B" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="canonical" href="https://alderjallorina.github.io/project-icarus/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PROJECT ICARUS" />
+    <meta property="og:url" content="https://alderjallorina.github.io/project-icarus/" />
+    <meta property="og:title" content="PROJECT ICARUS — Independent Digital Studio &amp; Experimental Lab" />
+    <meta
+      property="og:description"
+      content="PROJECT ICARUS is an independent digital studio and experimental lab exploring technology, intelligent systems, interactive experiences, and digital ventures."
+    />
+    <meta property="og:image" content="https://alderjallorina.github.io/project-icarus/assets/og-cover.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Bold Display, Clean Body & Technical Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before React hydration (Night is intentional default) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('icarus-theme');
+          var theme = saved === 'day' ? 'day' : 'night';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'day' ? '#F5F1E8' : '#09090B');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
