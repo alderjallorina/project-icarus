@@ -101,7 +101,7 @@ export function AboutPage() {
       name: 'The Forge',
       role: 'Active development',
       to: '/forge',
-      count: `${counts.forge} In Development`,
+      count: `${counts.forge} Projects`,
       summary:
         'Committed projects currently undergoing active engineering, prototyping, asset production, and testing.',
     },

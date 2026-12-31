@@ -48,7 +48,7 @@ const GATEWAYS: GatewayConfig[] = [
     overlay:
       'linear-gradient(to top, rgba(13, 10, 7, 0.9) 12%, rgba(15, 11, 7, 0.34) 54%, rgba(12, 9, 6, 0.14) 100%)',
     objectPos: 'object-[78%_center]',
-    countText: (n) => `${n} In Development`,
+    countText: (n) => `${n} Projects`,
   },
   {
     id: 'ascension',

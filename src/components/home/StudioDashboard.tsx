@@ -58,6 +58,7 @@ export function StudioDashboard() {
 
     return {
       total,
+      pausedCount: PROJECTS.filter((p) => p.status === 'Paused').length,
       activeProjects,
       inDevelopmentCount: activeProjects.length,
       conceptsCount: concepts.length,
@@ -83,6 +84,13 @@ export function StudioDashboard() {
       count: stats.inDevelopmentCount,
       to: '/forge',
       color: 'var(--accent-solar)',
+    },
+    {
+      id: 'paused',
+      label: 'Paused',
+      count: stats.pausedCount,
+      to: '/projects',
+      color: 'var(--ink-muted)',
     },
     {
       id: 'spark',
@@ -297,7 +305,7 @@ export function StudioDashboard() {
           {/* Segmented proportional bar */}
           <div
             role="img"
-            aria-label={`Project distribution: ${stats.inDevelopmentCount} in development, ${stats.conceptsCount} concepts, ${stats.discontinuedCount} discontinued, ${stats.releasedCount} released out of ${stats.total} total`}
+            aria-label={`Project distribution: ${stats.inDevelopmentCount} in development, ${stats.pausedCount} paused, ${stats.conceptsCount} concepts, ${stats.discontinuedCount} discontinued, ${stats.releasedCount} released out of ${stats.total} total`}
             className="mt-3.5 flex h-2.5 w-full overflow-hidden"
             style={{ backgroundColor: 'var(--bg-canvas)' }}
           >

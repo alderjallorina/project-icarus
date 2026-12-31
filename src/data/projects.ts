@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
       'An experimental orchestration system designed to coordinate AI-assisted development workflows across multiple tools and agents.',
     overview: [
       'AI Command Center explores practical infrastructure for organizing AI-assisted software development across multiple specialized providers and local tools.',
-      'Existing work includes local prototypes and experimental orchestration tooling focused on predictable execution, human approval checkpoints, and persistent task context across sessions.',
+      'A supervised pilot sent a fictional review to Gemini, saved the response and continued the same conversation after a second approval.',
       'The system remains an experimental project in active development rather than a finished public software release.',
     ],
     highlightsLabel: 'Areas Explored',
@@ -105,14 +105,78 @@ export const PROJECTS: Project[] = [
       },
       {
         phase: '02',
-        label: 'Multi-provider coordination & approval checkpoint patterns',
-        state: 'active',
+        label: 'Supervised Gemini review and conversation continuation',
+        state: 'completed',
       },
       {
         phase: '03',
-        label: 'Evaluation of long-term internal tooling scope',
-        state: 'upcoming',
+        label: 'Chat-based approval rehearsal',
+        state: 'active',
       },
+    ],
+  },
+
+  {
+    id: 'proj-athena',
+    slug: 'athena',
+    title: 'Project Athena',
+    space: 'forge',
+    category: 'AI / Knowledge Management',
+    status: 'In Development',
+    summary:
+      'A personal workspace for keeping project decisions, research and handoffs together.',
+    overview: [
+      'Athena gives each project a record of what has been decided, what still needs checking and where work should resume.',
+      'A new session starts with the relevant project brief and a short list of open questions.',
+    ],
+    highlights: [
+      'Project-specific notes',
+      'Decision history',
+      'Session handoffs',
+    ],
+  },
+  {
+    id: 'proj-argovant',
+    slug: 'argovant',
+    title: 'ArgoVAnt',
+    space: 'forge',
+    category: 'Business / Virtual Assistance',
+    status: 'Paused',
+    summary:
+      'A virtual assistant agency built around personal matching and ongoing support.',
+    overview: [
+      'ArgoVAnt grew out of Unfazed VA Agency. It focuses on matching businesses with assistants who fit their workload and working style.',
+      'The website brings client inquiries and assistant applications into separate journeys.',
+    ],
+    highlights: [
+      'Client discovery',
+      'Assistant recruitment',
+      'Personalized matching',
+    ],
+    relations: [
+      {
+        targetSlug: 'unfazed-va-agency',
+        label: 'ArgoVAnt grew out of Unfazed VA Agency.',
+      },
+    ],
+  },
+  {
+    id: 'proj-project-eros',
+    slug: 'project-eros',
+    title: 'Project Eros',
+    space: 'forge',
+    category: 'Music / Songwriting',
+    status: 'In Development',
+    summary:
+      'An original songwriting project blending Tagalog melodic rap with atmospheric R&B.',
+    overview: [
+      'Project Eros explores how Tagalog phrasing shapes melody, rhythm and vocal delivery.',
+      'The writing process pairs lyric revisions with timing and recording notes for each vocal part.',
+    ],
+    highlights: [
+      'Tagalog lyric writing',
+      'Melodic rap and R&B',
+      'Vocal arrangement',
     ],
   },
 
@@ -220,7 +284,7 @@ export const PROJECTS: Project[] = [
       'An independent virtual assistance and digital services agency venture exploring administrative, customer, and operational support.',
     overview: [
       'Unfazed VA Agency explored an independent digital services model offering administrative support, customer support, social media management, and day-to-day digital operations.',
-      'A dedicated website was developed for the venture during its exploration phase before the initiative was discontinued due to changing priorities, evolving interests, and doubts regarding its long-term viability.',
+      'The team built a website for Unfazed before discontinuing the venture. The agency idea later took shape as ArgoVAnt, with a focus on matching clients with virtual assistants.',
     ],
     discontinuedReason:
       'Discontinued due to changing interests, shifting priorities, and doubts regarding current viability.',
@@ -230,6 +294,12 @@ export const PROJECTS: Project[] = [
       'Customer support workflows',
       'Social media management',
       'Independent agency web presence',
+    ],
+    relations: [
+      {
+        targetSlug: 'argovant',
+        label: 'Unfazed VA Agency evolved into ArgoVAnt.',
+      },
     ],
   },
 

@@ -145,7 +145,7 @@ export function FallWorldPage() {
                       >
                         <div>
                           <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5A93C]">
-                            Active Successor in The Forge
+                            Successor in The Forge
                           </span>
                           <span className="mt-0.5 block font-[var(--font-display)] text-lg font-bold text-[#F5F5F5]">
                             {related.title}

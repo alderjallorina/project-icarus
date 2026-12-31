@@ -12,21 +12,16 @@ interface NodePosition {
 const NODE_POSITIONS: NodePosition[] = [
   { slug: 'santas-gift-run', x: 185, y: 112 },
   { slug: 'run-it-back', x: 560, y: 112 },
-  { slug: 'ai-command-center', x: 560, y: 214 },
+  { slug: 'unfazed-va-agency', x: 185, y: 214 },
+  { slug: 'argovant', x: 560, y: 214 },
+  { slug: 'ai-command-center', x: 560, y: 316 },
 ];
 
-/**
- * Displays ONLY verified project history connections (Santa's Gift Run -> Run It Back!!!).
- * Zero fabricated connections (Section 16).
- */
 export function ProjectEcosystem() {
   const [selectedSlug, setSelectedSlug] = useState<string>('run-it-back');
 
   const activeProject =
     PROJECTS.find((p) => p.slug === selectedSlug) ?? PROJECTS[0];
-
-  const isLineageSelected =
-    selectedSlug === 'santas-gift-run' || selectedSlug === 'run-it-back';
 
   return (
     <section
@@ -56,7 +51,7 @@ export function ProjectEcosystem() {
             style={{ color: 'var(--ink-secondary)' }}
           >
             Documenting verified connections between discontinued experiments
-            and active studio projects.
+            and the studio projects that grew from them.
           </p>
         </div>
 
@@ -80,16 +75,16 @@ export function ProjectEcosystem() {
             </div>
 
             <svg
-              viewBox="0 0 780 280"
+              viewBox="0 0 780 382"
               className="h-auto w-full"
               role="img"
-              aria-label="Diagram showing verified lineage from Santa's Gift Run in The Fall to Run It Back!!! in The Forge"
+              aria-label="Santa's Gift Run evolved into Run It Back!!! and Unfazed VA Agency evolved into ArgoVAnt."
             >
               <rect
                 x="24"
                 y="20"
                 width="320"
-                height="240"
+                height="342"
                 fill="none"
                 stroke="var(--border-subtle)"
                 strokeDasharray="3 4"
@@ -109,7 +104,7 @@ export function ProjectEcosystem() {
                 x="372"
                 y="20"
                 width="384"
-                height="240"
+                height="342"
                 fill="none"
                 stroke="var(--border-subtle)"
                 strokeDasharray="3 4"
@@ -122,52 +117,51 @@ export function ProjectEcosystem() {
                 fontSize="10"
                 letterSpacing="1.6"
               >
-                THE FORGE · IN DEVELOPMENT
+                THE FORGE
               </text>
 
-              {/* Single confirmed relationship: Santa's Gift Run -> Run It Back!!! */}
-              <g>
-                <line
-                  x1={185 + 112}
-                  y1={112}
-                  x2={560 - 112}
-                  y2={112}
-                  stroke={
-                    isLineageSelected
-                      ? 'var(--accent-solar)'
-                      : 'var(--border-strong)'
-                  }
-                  strokeWidth={isLineageSelected ? '2' : '1.2'}
-                />
-                <rect
-                  x="332"
-                  y="92"
-                  width="80"
-                  height="16"
-                  fill="var(--bg-canvas)"
-                  stroke={
-                    isLineageSelected
-                      ? 'var(--accent-solar)'
-                      : 'var(--border-subtle)'
-                  }
-                  strokeWidth="1"
-                />
-                <text
-                  x="372"
-                  y="103"
-                  textAnchor="middle"
-                  fill={
-                    isLineageSelected
-                      ? 'var(--accent-solar)'
-                      : 'var(--ink-faint)'
-                  }
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="8.5"
-                  letterSpacing="1.1"
-                >
-                  EVOLVED INTO
-                </text>
-              </g>
+              {NODE_POSITIONS.map((origin) => {
+                const project = PROJECTS.find((p) => p.slug === origin.slug);
+                if (project?.space !== 'fall') return null;
+                const successor = NODE_POSITIONS.find(
+                  (node) => node.slug === project.relations?.[0]?.targetSlug,
+                );
+                if (!successor) return null;
+                const selected = selectedSlug === origin.slug || selectedSlug === successor.slug;
+                const stroke = selected ? 'var(--accent-solar)' : 'var(--border-strong)';
+
+                return (
+                  <g key={origin.slug}>
+                    <line
+                      x1={origin.x + 112}
+                      y1={origin.y}
+                      x2={successor.x - 112}
+                      y2={successor.y}
+                      stroke={stroke}
+                      strokeWidth={selected ? 2 : 1.2}
+                    />
+                    <rect
+                      x="332"
+                      y={origin.y - 20}
+                      width="80"
+                      height="16"
+                      fill="var(--bg-canvas)"
+                      stroke={stroke}
+                    />
+                    <text
+                      x="372"
+                      y={origin.y - 9}
+                      textAnchor="middle"
+                      fill={selected ? 'var(--accent-solar)' : 'var(--ink-muted)'}
+                      fontFamily="JetBrains Mono, monospace"
+                      fontSize="8.5"
+                      letterSpacing="1.1"
+                    >
+                      EVOLVED INTO
+                    </text>
+                  </g>
+                );
+              })}
 
               {NODE_POSITIONS.map((pos) => {
                 const project = PROJECTS.find((p) => p.slug === pos.slug);

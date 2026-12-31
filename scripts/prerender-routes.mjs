@@ -141,6 +141,24 @@ const routes = [
     description:
       'An experimental orchestration system coordinating AI-assisted development workflows.',
   },
+  {
+    route: 'projects/athena',
+    title: 'Project Athena — PROJECT ICARUS',
+    description:
+      'A personal workspace for keeping project decisions, research and handoffs together.',
+  },
+  {
+    route: 'projects/argovant',
+    title: 'ArgoVAnt — PROJECT ICARUS',
+    description:
+      'ArgoVAnt grew out of Unfazed VA Agency and focuses on matching clients with virtual assistants.',
+  },
+  {
+    route: 'projects/project-eros',
+    title: 'Project Eros — PROJECT ICARUS',
+    description:
+      'An original songwriting project blending Tagalog melodic rap with atmospheric R&B.',
+  },
   // The Fall
   {
     route: 'projects/santas-gift-run',
@@ -164,7 +182,7 @@ const routes = [
     route: 'projects/unfazed-va-agency',
     title: 'Unfazed VA Agency — PROJECT ICARUS',
     description:
-      'Discontinued independent virtual assistance and digital services agency concept.',
+      'The earlier virtual assistance and digital services venture that evolved into ArgoVAnt.',
   },
   // The Spark
   {

@@ -20,10 +20,10 @@ PROJECT ICARUS serves as the central platform for independently developed softwa
 - **Brand & Theme System:** Official **Icarus Monogram**, Night (Lunar Silver) and Day (Solar Gold) themes with local persistence, dynamic theme-synced SVG favicon, and the **Animated Icarus Feather** pointer with native cursor restoration and `prefers-reduced-motion` support.
 - **The Three Worlds & The Spark:**
   - **The Fall (`/fall`):** Discontinued projects and practical engineering takeaways.
-  - **The Forge (`/forge`):** Active software and game development (*Run It Back!!!*, *AI Command Center*).
+  - **The Forge (`/forge`):** Projects in development and paused work across software, games, music and business.
   - **The Ascension (`/ascension`):** Reserved for completed, publicly released products.
   - **The Spark (`/spark`):** Early ideas and concepts under evaluation.
-- **Studio Overview Dashboard:** Dynamic homepage portfolio snapshot calculated directly from the typed project registry (`12` documented entries across active builds, concepts, and retired projects).
+- **Studio Overview Dashboard:** Dynamic homepage portfolio snapshot calculated directly from the typed project registry (`15` documented entries across active builds, concepts, and retired projects).
 - **Project Detail Views & Archive (`/projects`, `/projects/:slug`):** Dedicated detail pages for every documented project and concept alongside a searchable secondary archive.
 - **Global Search:** Accessible keyboard-navigable modal indexing public projects, concepts, Lab entries, and studio pages.
 - **Studio Journal & Lab Foundations (`/journal`, `/lab`):** Static Markdown publication engine and modular interactive experiment registry prepared for upcoming releases.

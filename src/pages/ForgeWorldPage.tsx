@@ -70,7 +70,9 @@ export function ForgeWorldPage() {
                   </div>
 
                   <span className="inline-flex items-center gap-2 border border-[#E5A93C]/40 bg-[#E5A93C]/12 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F4D084]">
-                    <span className="h-1.5 w-1.5 bg-[#E5A93C] animate-status-pulse" />
+                    {project.status === 'In Development' && (
+                      <span className="h-1.5 w-1.5 bg-[#E5A93C] animate-status-pulse" />
+                    )}
                     {project.status}
                   </span>
                 </div>
