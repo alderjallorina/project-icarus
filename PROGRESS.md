@@ -7,3 +7,7 @@ The approved design retains the feather cursor, day and night themes, and the th
 A standalone portfolio card prototype explored cursor behavior. Local Chrome checks covered the feather over the card, native cursors over links and text fields, keyboard navigation, reduced motion and emulated touch. Physical touchscreens, Safari, Firefox and sustained performance on lower-end hardware remain untested.
 
 The video trail remains a proposal. The prototype is separate from the published site.
+
+## Project archive checks
+
+The local archive preview passed lint and the GitHub Pages build. Chrome opened the archive and the new detail pages. Every sitemap entry had a matching generated page.
